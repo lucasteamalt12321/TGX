@@ -1,0 +1,14 @@
+mode: normal
+
+cache:
+  enabled: true
+  path: ~/.tgx/cache.db
+
+notifications:
+  enabled: true
+
+connection:
+  mode: normal
+  api_id: 0
+  api_hash: ""
+  endpoints: []
