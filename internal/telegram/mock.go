@@ -10,21 +10,21 @@ import (
 	"time"
 )
 
-type session struct {
+type mockSession struct {
 	loggedIn bool
 	user     *User
 }
 
 type MockClient struct {
 	mu      sync.Mutex
-	session *session
+	session *mockSession
 	dataDir string
 }
 
 func NewMockClient(dataDir string) *MockClient {
 	return &MockClient{
 		dataDir: dataDir,
-		session: &session{},
+		session: &mockSession{},
 	}
 }
 

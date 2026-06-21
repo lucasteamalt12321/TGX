@@ -9,7 +9,8 @@ notifications:
 
 connection:
   mode: normal
-  api_id: 0
-  api_hash: ""
+  api_id: 17347
+  api_hash: "344583e45741c457fe1862106095a5eb"
   bot_token: ""
+  phone: ""
   endpoints: []

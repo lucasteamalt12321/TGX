@@ -160,15 +160,44 @@ func cmdLogin(cfg *config.Config, args []string) {
 	client := newClient(cfg)
 	ctx := context.Background()
 
+	fmt.Fprintf(os.Stderr, "DEBUG: client type = %T\n", client)
+
 	if err := client.Connect(ctx); err != nil {
 		fmt.Fprintf(os.Stderr, "Error connecting: %v\n", err)
 		os.Exit(1)
 	}
 	defer client.Close()
 
+	if realClient, ok := client.(*telegram.RealClient); ok {
+		fmt.Fprintln(os.Stderr, "DEBUG: using RealClient")
+
+		err := realClient.Run(ctx, func(ctx context.Context) error {
+			return realClient.Login(ctx, phone)
+		})
+		if err != nil {
+			fmt.Fprintf(os.Stderr, "Error logging in: %v\n", err)
+			os.Exit(1)
+		}
+
+		user, err := realClient.GetMe(ctx)
+		if err != nil {
+			fmt.Fprintf(os.Stderr, "Error getting user: %v\n", err)
+			os.Exit(1)
+		}
+
+		outputJSON := hasFlag(args, "--json")
+		if outputJSON {
+			fmt.Printf(`{"id":%d,"name":"%s %s","phone":"%s"}`, user.ID, user.FirstName, user.LastName, user.Phone)
+		} else {
+			fmt.Printf("Logged in as: %s %s\n", user.FirstName, user.LastName)
+			fmt.Printf("ID: %d\n", user.ID)
+		}
+		return
+	}
+
 	mock, ok := client.(*telegram.MockClient)
 	if !ok {
-		fmt.Println("Login requires mock client for now")
+		fmt.Println("Login not supported for this client type")
 		return
 	}
 
@@ -583,6 +612,11 @@ func newClient(cfg *config.Config) telegram.Client {
 		}
 		return botClient
 	}
+
+	if cfg.Connection.APIID != 0 && cfg.Connection.APIHash != "" {
+		return telegram.NewRealClient(cfg.Connection.APIID, cfg.Connection.APIHash, telegram.GetSessionDir())
+	}
+
 	return telegram.NewMockClient(telegram.GetSessionDir())
 }
 
