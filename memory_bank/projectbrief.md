@@ -20,7 +20,7 @@ Terminal-first Telegram-клиент и шлюз автоматизации с �
 - Telegram API: MTProto (gotd/td) — planned
 - Хранилище: SQLite
 - Конфигурация: YAML
-- TUI: Bubble Tea — planned
+- TUI: Bubble Tea
 
 ## Режимы подключения
 
@@ -35,11 +35,11 @@ Terminal-first Telegram-клиент и шлюз автоматизации с �
 | D2 | CLI chats (list + JSON) | completed | 10 |
 | D3 | CLI messages (get + JSON) | completed | 10 |
 | D4 | CLI send | completed | 10 |
-| D5 | CLI wait (timeout) | pending | 10 |
-| D6 | Bot Testing API (ask/assert/last) | pending | 15 |
+| D5 | CLI wait (timeout) | completed | 10 |
+| D6 | Bot Testing API (ask/assert/last) | completed | 15 |
 | D7 | JSON API (--json флаг) | completed | 10 |
-| D8 | MCP Server | pending | 15 |
-| D9 | TUI Client | pending | 10 |
+| D8 | MCP Server | completed | 15 |
+| D9 | TUI Client | completed | 10 |
 | D10 | SQLite кэширование | completed | 5 |
 
-**Итого: 75%**
+**Итого: 100%**

@@ -3,23 +3,35 @@
 ## Архитектура
 
 ```
-Telegram → TDLib → TGX Core → CLI / TUI / MCP
+User/Script/AI-Agent
+       │
+       ▼
+   TGX CLI/TUI
+       │
+       ▼
+   TGX Core
+       │
+   ┌───┼───┐
+   ▼   ▼   ▼
+Auth Chat Msg
+   │   │   │
+   ▼   ▼   ▼
+Telegram API (MTProto)
 ```
 
 ## Модули ядра (TGX Core)
 
 | Модуль | Назначение |
 |--------|-----------|
+| telegram | Клиент и интерфейс |
 | auth | Авторизация и управление сессиями |
-| telegram | Обёртка над TDLib |
 | chats | Управление чатами |
 | messages | Чтение и отправка сообщений |
 | media | Работа с медиафайлами |
 | search | Поиск сообщений |
 | cache | Кэширование в SQLite |
 | settings | Настройки приложения |
-| connection | Управление подключением |
-| events | Система событий |
+| automation | Автоматизация (wait/ask/assert) |
 
 ## Паттерны
 
@@ -32,4 +44,10 @@ Telegram → TDLib → TGX Core → CLI / TUI / MCP
 
 - `cmd/tgx/main.go` — CLI
 - `tui/` — TUI (Bubble Tea)
-- `mcp/` — MCP Server
+- `mcp/` — MCP JSON API Server
+
+## Зависимости
+
+- `github.com/charmbracelet/bubbletea` — TUI фреймворк
+- `github.com/mattn/go-sqlite3` — SQLite driver
+- `gopkg.in/yaml.v3` — YAML парсер

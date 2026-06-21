@@ -4,24 +4,24 @@
 
 | Компонент | Технология |
 |-----------|-----------|
-| Язык | Go |
-| Telegram API | TDLib |
+| Язык | Go 1.24.4 |
+| Telegram API | Mock (MTProto planned) |
 | База данных | SQLite |
 | Конфигурация | YAML |
 | TUI | Bubble Tea |
+| MCP | HTTP JSON API |
 | Тестирование | Go test |
 | Сборка | go build |
 
 ## Требования к окружению
 
-- Go 1.21+
+- Go 1.24+
 - CGO (для SQLite)
-- TDLib (билдинг или системная установка)
 
 ## Зависимости
 
-- `github.com/mattn/go-sqlite3` — SQLite driver
 - `github.com/charmbracelet/bubbletea` — TUI фреймворк
+- `github.com/mattn/go-sqlite3` — SQLite driver
 - `gopkg.in/yaml.v3` — YAML парсер
 
 ## CI/CD
@@ -31,7 +31,7 @@
 ## Структура проекта
 
 ```
-tgx/
+TGX/
 ├── cmd/tgx/          # Точка входа CLI
 ├── internal/
 │   ├── auth/
@@ -39,10 +39,13 @@ tgx/
 │   ├── chats/
 │   ├── messages/
 │   ├── media/
+│   ├── search/
 │   ├── cache/
-│   └── connection/
-├── mcp/              # MCP Server
+│   ├── config/
+│   └── automation/
+├── mcp/              # MCP JSON API Server
 ├── tui/              # TUI клиент
 ├── docs/
+├── memory_bank/
 └── tests/
 ```
