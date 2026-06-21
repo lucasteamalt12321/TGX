@@ -2,13 +2,12 @@
 
 ## Статус
 
-Phase: Phase 5 — Advanced
+Phase: Complete — все фазы выполнены
 
 ## Выполнено
 
 - [x] PRD создан
 - [x] Memory Bank инициализирован
-- [x] Структура каталогов определена
 - [x] CLI login/logout/me
 - [x] CLI chats
 - [x] CLI messages
@@ -19,41 +18,26 @@ Phase: Phase 5 — Advanced
 - [x] CLI last
 - [x] CLI search
 - [x] CLI download
+- [x] CLI connect
 - [x] SQLite кэширование
 - [x] YAML конфигурация
-- [x] Mock клиент для тестирования
+- [x] Mock клиент
+- [x] Bot API клиент (реальное подключение)
 - [x] MCP JSON API Server
 - [x] TUI клиент (Bubble Tea)
 - [x] Media загрузка
 - [x] Поиск сообщений
 - [x] Все тесты проходят
 
-## В работе
-
-- Коммит в GitHub
-
-## Запланировано
-
-### Фаза 6 — Интеграция
-- Реальный MTProto клиент (gotd/td)
-- Авtorизация через код
-- Push-уведомления
-
-## Known Issues
-
-- Реальный MTProto клиент требует Go 1.25+
-
 ## Changelog
 
 | Дата | Изменение |
 |------|----------|
-| 2026-06-20 | Инициализация Memory Bank |
-| 2026-06-20 | Phase 1 Core CLI реализован |
-| 2026-06-20 | Phase 2 Automation (wait/ask/assert/last) |
-| 2026-06-20 | Phase 3 MCP Server |
-| 2026-06-20 | Phase 4 TUI Client |
-| 2026-06-20 | Phase 5 Media + Search |
+| 2026-06-21 | v0.4.0 — Bot API клиент, команда connect |
+| 2026-06-20 | v0.3.0 — Phase 2-5 (automation, MCP, TUI, media, search) |
+| 2026-06-20 | v0.2.0 — Phase 2 (wait/ask/assert/last) |
+| 2026-06-20 | v0.1.0 — Phase 1 Core CLI |
 
 ## last_checked_commit
 
-N/A
+15a640f

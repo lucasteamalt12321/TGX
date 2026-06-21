@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -19,7 +20,7 @@ import (
 	"github.com/lucasteamalt12321/TGX/tui"
 )
 
-const version = "0.3.0"
+const version = "0.4.0"
 
 func main() {
 	if len(os.Args) < 2 {
@@ -82,6 +83,9 @@ func main() {
 	case "download":
 		cmdDownload(cfg, args)
 
+	case "connect":
+		cmdConnect(cfg, args)
+
 	default:
 		fmt.Fprintf(os.Stderr, "Unknown command: %s\n", cmd)
 		printUsage()
@@ -129,6 +133,9 @@ Search Commands:
 
 Media Commands:
   download <URL> [--output PATH]  Download file
+
+Connection Commands:
+  connect [--json]             Test connection (bot or mock)
 
 Flags:
   --json                     Output as JSON
@@ -489,6 +496,42 @@ func cmdDownload(cfg *config.Config, args []string) {
 	fmt.Printf("Downloaded to: %s\n", output)
 }
 
+func cmdConnect(cfg *config.Config, args []string) {
+	outputJSON := hasFlag(args, "--json")
+
+	client := newClient(cfg)
+	ctx := context.Background()
+
+	if err := client.Connect(ctx); err != nil {
+		fmt.Fprintf(os.Stderr, "Error connecting: %v\n", err)
+		os.Exit(1)
+	}
+	defer client.Close()
+
+	user, err := client.GetMe(ctx)
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error getting user: %v\n", err)
+		os.Exit(1)
+	}
+
+	if outputJSON {
+		enc := json.NewEncoder(os.Stdout)
+		enc.Encode(map[string]interface{}{
+			"connected": true,
+			"user": map[string]interface{}{
+				"id":       user.ID,
+				"username": user.Username,
+				"name":     user.FirstName + " " + user.LastName,
+			},
+		})
+	} else {
+		fmt.Println("Connected!")
+		fmt.Printf("Bot: @%s\n", user.Username)
+		fmt.Printf("Name: %s %s\n", user.FirstName, user.LastName)
+		fmt.Printf("ID: %d\n", user.ID)
+	}
+}
+
 func cmdUI(cfg *config.Config, args []string) {
 	client := newClient(cfg)
 	ctx := context.Background()
@@ -532,6 +575,14 @@ func cmdServe(cfg *config.Config, args []string) {
 }
 
 func newClient(cfg *config.Config) telegram.Client {
+	if cfg.Connection.BotToken != "" {
+		botClient, err := telegram.NewBotClient(cfg.Connection.BotToken)
+		if err != nil {
+			fmt.Fprintf(os.Stderr, "Warning: bot client failed: %v, using mock\n", err)
+			return telegram.NewMockClient(telegram.GetSessionDir())
+		}
+		return botClient
+	}
 	return telegram.NewMockClient(telegram.GetSessionDir())
 }
 

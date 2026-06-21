@@ -20,6 +20,7 @@ type Config struct {
 		Mode       string   `yaml:"mode"`
 		APIID      int      `yaml:"api_id"`
 		APIHash    string   `yaml:"api_hash"`
+		BotToken   string   `yaml:"bot_token"`
 		Endpoints  []string `yaml:"endpoints"`
 	} `yaml:"connection"`
 }
@@ -39,6 +40,7 @@ func DefaultConfig() *Config {
 			Mode       string   `yaml:"mode"`
 			APIID      int      `yaml:"api_id"`
 			APIHash    string   `yaml:"api_hash"`
+			BotToken   string   `yaml:"bot_token"`
 			Endpoints  []string `yaml:"endpoints"`
 		}{Mode: "normal"},
 	}
